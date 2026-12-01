@@ -2,6 +2,10 @@
 
 GNU Stow packages for my Guix System and home environment.
 
+Nix configurations can use `github:trevarj/dotfiles` as a flake input and read
+the same files under its `outPath`. The flake has no dependencies or build
+outputs and does not change Stow installation.
+
 ## Requirements
 
 - `fd`
