@@ -206,13 +206,13 @@ It opens the launcher on left-click, with no right-click action bound.
 Umbriel Companion sits near workspaces with a layout glyph,
 no labels and no wheel cycling; use its click controls.
 
-Managed Nix homes pin official/community sources, the standalone
-`trevarj/noctalia-coingecko` source, and local `trev/tunnel-status`;
-automatic plugin updates are `none`. Enabled plugins are
-World Clock, HeadsetControl, `dmopp/nixos-updates`, Umbriel Companion,
-Wallhaven, tunnel-status and CoinGecko. These execute unsandboxed as the user: pinning
-limits drift, not permissions. The highest review is **HIGH** for Nix fetching
-and native hooks; tun0's new read-only scope is **LOW**.
+Managed Nix homes pin official/community sources and the standalone
+`trevarj/noctalia-coingecko` and `trevarj/noctalia-nym-vpn` sources; automatic
+plugin updates are `none`. Enabled plugins are World Clock, HeadsetControl,
+`dmopp/nixos-updates`, Umbriel Companion, Wallhaven, NymVPN and CoinGecko.
+These execute unsandboxed as the user: pinning limits drift, not permissions.
+The highest review is **HIGH** for Nix fetching, native hooks and authorized
+NymVPN daemon controls.
 CoinGecko is **MEDIUM**: a user-level third-party network client with an optional
 private Demo-key file, fixed HTTPS hosts and no new privileges or listeners.
 HeadsetControl requires the installed `headsetcontrol`; dependency/IPC errors
@@ -230,12 +230,10 @@ Wallhaven defaults remain keyless SFW with the existing wallpaper
 directory and no automatic rotation. No extra cursor tile or hidden overflow is
 configured.
 
-`trev/tunnel-status:widget` is an icon-only native asynchronous filesystem reader
-of `/sys/class/net/tun0/flags` and `carrier`. Missing/down tun0 or carrier 0 hides
-it; malformed/unreadable data shows an alert. It reads flags before carrier to
-avoid treating down-device EINVAL as failure. An up icon proves only tun0
-up/carrier 1, not Nym health or traffic protection. There is no subprocess,
-RPC, Polkit, network, Nym CLI/auth workaround or credential dependency.
+`trev/nym-vpn:bar` shows NymVPN state in the status group after explicit
+authorization. Left-click opens the panel for mode, route and tunnel controls.
+Restarting the service requires confirmation and existing system authorization.
+Right-click locks the session. The adjacent network indicator remains separate.
 
 Activation seeds only absent private World Clock files with New York/UTC zones.
 Existing regular state wins, with a warning if it differs; unsafe paths are
@@ -382,13 +380,10 @@ compact/private. Previously unknown outputs retain native login-box defaults
 until configured; this is not a universal clock-only hotplug policy.
 
 Run isolated helper checks without changing a desktop/backlight (Python 3, `jq`,
-`flock`, Lua 5.1+ and normal shell utilities required):
+`flock` and normal shell utilities required):
 
 ```sh
 python3 tests/umbriel.py
-lua tests/tunnel-status.lua
-# Optional offline native plugin/settings-code cross-check:
-noctalia plugins lint noctalia/.config/noctalia/plugins/tunnel-status
 ```
 
 `TREV_DESKTOP_DOTFILES=/path/to/source` selects another source tree for this

@@ -233,7 +233,7 @@ end = ["tray", "headset", "keyboard_layout", "group:status", "nixos-updates", "l
 
 [[bar.main.capsule_group]]
 id = "status"
-members = ["network", "tunnel-status", "bluetooth", "output_volume", "battery", "privacy"]
+members = ["network", "nym-vpn", "bluetooth", "output_volume", "battery", "privacy"]
 accordion = false
 opacity = 0.0
 border = ""
@@ -322,9 +322,13 @@ scale = 1.1
 [widget.network.actions]
 right = "session lock"
 
-[widget.tunnel-status]
-type = "trev/tunnel-status:widget"
+[widget.nym-vpn]
+type = "trev/nym-vpn:bar"
 scale = 0.9000000000000001
+
+[widget.nym-vpn.actions]
+left = "panel-toggle trev/nym-vpn:panel"
+right = "session lock"
 
 [widget.bluetooth]
 type = "bluetooth"
@@ -380,7 +384,7 @@ left = "panel-toggle launcher"
 
 [plugins]
 auto_update = "none"
-enabled = ["noctalia/world_clock", "vavadik/headsetcontrol", "dmopp/nixos-updates", "noctalia/umbriel-companion", "noctalia/wallhaven", "trev/tunnel-status", "trev/coingecko"]
+enabled = ["noctalia/world_clock", "vavadik/headsetcontrol", "dmopp/nixos-updates", "noctalia/umbriel-companion", "noctalia/wallhaven", "trev/nym-vpn", "trev/coingecko"]
 
 [plugin_settings."vavadik/headsetcontrol"]
 poll_interval = 5
