@@ -1,0 +1,23 @@
+engine = "parakeet"
+state_file = "auto"
+
+[audio]
+max_duration_secs = 90
+
+[audio.feedback]
+enabled = true
+theme = "default"  # Built-in themes: default, subtle, mechanical
+volume = 0.7       # 0.0 to 1.0
+
+[hotkey]
+enabled = false
+
+[output.notification]
+on_transcription = false
+
+[parakeet]
+model = "parakeet-tdt-0.6b-v3-int8"
+on_demand_loading = true
+
+[osd]
+enabled = false
