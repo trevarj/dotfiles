@@ -19,7 +19,7 @@ umbriel_overview_type_to_launch_enabled = true
 
 [shell.screenshot]
 copy_to_clipboard = true
-save_to_file = true
+save_to_file = false
 annotate = true
 pipe_to_command = false
 
