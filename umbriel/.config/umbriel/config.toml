@@ -2,7 +2,7 @@
 # Physical output modes and workspace topology belong to the host.
 
 [general]
-autostart = ["brave", "Telegram", "emacs"]
+autostart = ["brave", "Telegram"]
 xwayland_native_resolution = true
 nvidia_sync_workaround = false
 show_cheatsheet = false
