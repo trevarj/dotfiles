@@ -218,14 +218,13 @@ scale = 1.25
 font_scale = 0.8
 background_opacity = 0.9999999776482582
 compositor_blur = true
-widget_spacing = 8
+widget_spacing = 16
 padding = 14
-capsule = true
+capsule = false
 capsule_fill = "surface_container"
 capsule_thickness = 0.76
 capsule_padding = 6
 capsule_radius = 12
-# Only the idle fill is transparent; native hover feedback is separate.
 capsule_opacity = 0.0
 capsule_border = ""
 hover_highlight = true
@@ -236,6 +235,7 @@ end = ["tray", "headset", "keyboard_layout", "group:status", "privacy", "nixos-u
 [[bar.main.capsule_group]]
 id = "status"
 members = ["network", "nym-vpn", "bluetooth", "output_volume", "battery", "cpu", "ram"]
+widget_spacing = 10
 accordion = false
 opacity = 0.0
 border = ""

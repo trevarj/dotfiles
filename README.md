@@ -182,9 +182,10 @@ upper corners and 16px inverse lower corners that visually round the desktop
 area below. Zero end/edge margins select these native inner-edge curves; an end
 inset would instead curve the upper corners. Workspaces are output-local,
 unnumbered native pills, including empty ones: occupied uses `tertiary` and
-empty uses `tertiary_container`. Module and status-group backgrounds/outlines are
-transparent at rest; native hover feedback remains. The logical status group
-keeps configured service actions and output-volume scrolling; its configured
+empty uses `tertiary_container`. Individual widget capsules are off, but hover
+highlights remain on. Widgets have 16px gaps, with 10px gaps inside the
+transparent status group. The group keeps configured service actions and
+output-volume scrolling; its configured
 right-click lock actions remain. CPU and RAM use compact, unlabeled gauges
 inside the status group; the separate privacy widget hides when inactive.
 Bluetooth hides only when the adapter is off, not when disconnected. It
