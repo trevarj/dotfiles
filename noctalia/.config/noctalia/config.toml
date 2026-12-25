@@ -4,6 +4,7 @@ ui_scale = 1.1500000096857548
 
 [shell]
 font_family = "Noto Sans"
+app_icon_source = "window"
 avatar_path = "/home/trev/Pictures/Art_and_Design/duckling-brick-wall.jpg"
 telemetry_enabled = false
 external_ip_enabled = false
@@ -14,8 +15,8 @@ clipboard_enabled = true
 clipboard_history_max_entries = 100
 clipboard_auto_paste = "off"
 clipboard_confirm_clear_history = true
-umbriel_overview_close_on_launch_enabled = true
-umbriel_overview_type_to_launch_enabled = true
+umbriel_overview_close_on_launch_enabled = false
+umbriel_overview_type_to_launch_enabled = false
 
 [shell.screenshot]
 copy_to_clipboard = true
@@ -62,6 +63,7 @@ enabled = false
 
 [bluetooth]
 connection_notifications = true
+connect_when_enabled = true
 
 [system.monitor]
 enabled = true
@@ -70,7 +72,7 @@ enabled = true
 hidden_tabs = []
 
 [control_center.media]
-show_visualizer = true
+show_visualizer = false
 
 [[control_center.shortcuts]]
 type = "dark_mode"
@@ -109,16 +111,16 @@ path = "/home/trev/Pictures/Wallpapers/windblown-orange-dune-ridge.jpg"
 [theme]
 source = "builtin"
 builtin = "Ayu"
-community_palette = "Catppuccin Macchiato Peach"
-wallpaper_scheme = "soft"
-mode = "light"
+community_palette = "Ayu Blue"
+wallpaper_scheme = "vibrant"
+mode = "auto"
 shell_mode = "follow"
 pure_black_dark = true
 sync_color_scheme = true
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "qt"]
+builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "luciole", "qt"]
 enable_community_templates = true
 community_ids = ["telegram"]
 
@@ -229,11 +231,11 @@ capsule_border = ""
 hover_highlight = true
 start = ["workspaces", "umbriel-companion", "crypto"]
 center = ["weather", "clock", "notifications"]
-end = ["tray", "headset", "keyboard_layout", "group:status", "nixos-updates", "launcher"]
+end = ["tray", "headset", "keyboard_layout", "group:status", "privacy", "nixos-updates", "launcher"]
 
 [[bar.main.capsule_group]]
 id = "status"
-members = ["network", "nym-vpn", "bluetooth", "output_volume", "battery", "privacy"]
+members = ["network", "nym-vpn", "bluetooth", "output_volume", "battery", "cpu", "ram"]
 accordion = false
 opacity = 0.0
 border = ""
@@ -295,6 +297,24 @@ hide_when_no_unread = true
 
 [widget.tray]
 type = "tray"
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "gauge"
+scale = 0.95
+show_glyph = false
+show_value = false
+label_show_units = false
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+visualization = "gauge"
+scale = 0.95
+show_glyph = false
+show_value = false
+label_show_units = false
 
 [widget.disk]
 type = "sysmon"

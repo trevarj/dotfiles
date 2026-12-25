@@ -172,7 +172,9 @@ Noctalia layer namespaces, not every application. Noctalia's launcher and
 clipboard float centrally; control-center, wallpaper and session panels attach
 to the bar. The full native launcher uses an app grid and top search field,
 retaining recent apps, categories and providers with navigation labels hidden.
-Dock and desktop widgets are disabled; the control-center media visualizer is enabled.
+Dock, desktop widgets and the Control Center media visualizer are disabled.
+The shell uses running-window icons. Typing in Umbriel's overview does not
+open the launcher, and launching an app does not close the overview.
 Iosevka application fonts and Noto Sans shell text remain unchanged.
 
 The single `main` bar spans every output flush to the top edge, with square
@@ -183,12 +185,14 @@ unnumbered native pills, including empty ones: occupied uses `tertiary` and
 empty uses `tertiary_container`. Module and status-group backgrounds/outlines are
 transparent at rest; native hover feedback remains. The logical status group
 keeps configured service actions and output-volume scrolling; its configured
-right-click lock actions remain. Privacy hides when inactive, Bluetooth hides
-only when the adapter is off (not enabled/disconnected), with connection
-notifications enabled. Network and output volume are icon-only; network
-`vpn_status` is `both`. CPU/RAM/disk/input-microphone widgets and a separate
-Control Center button are absent from the bar. The center lane is weather,
-clock, then notifications; notifications hide with no unread items.
+right-click lock actions remain. CPU and RAM use compact, unlabeled gauges
+inside the status group; the separate privacy widget hides when inactive.
+Bluetooth hides only when the adapter is off, not when disconnected. It
+reconnects trusted devices when enabled and shows connection notifications.
+Network and output volume are icon-only; network `vpn_status` is `both`.
+There is no disk or input-microphone widget or separate Control Center button.
+The center lane is weather, clock, then notifications; notifications hide with
+no unread items.
 Clock left-click opens Control Center Home and right-click opens World Clock,
 which has no separate bar widget.
 
@@ -270,12 +274,12 @@ and last selection set to `windblown-orange-dune-ridge.jpg`; transitions are
 fade-only. The saved wallpaper and avatar paths are absolute under `/home/trev`;
 the avatar is `Pictures/Art_and_Design/duckling-brick-wall.jpg` there.
 These paths reference local images; declaring them does not package the files.
-The default palette is builtin **Ayu**, with dark mode, pure-black dark and
-color-scheme synchronization enabled. Community **Kanagawa Paper** remains the
-saved alternative, downloaded/cached by Noctalia rather than pinned here.
-Wallpaper-derived soft colors remain an available user choice. Native `btop`,
-`gtk3`, `gtk4`, `kitty` and `qt` templates/hooks are enabled. The native
-community Telegram template generates
+The default palette is built-in **Ayu**, with automatic light/dark switching,
+pure-black dark and color-scheme synchronization enabled. Auto mode uses the
+light palette until a schedule is available; location stays in private GUI
+settings. The saved alternatives are community **Ayu Blue** and the vibrant
+wallpaper scheme. The built-in `btop`, `gtk3`, `gtk4`, `kitty`, `luciole` and
+`qt` templates are enabled. The community Telegram template generates
 `~/.config/telegram-desktop/themes/noctalia.tdesktop-theme`; import or re-import
 that file through Telegram's custom-theme controls to apply it. After its first
 download, `noctalia msg templates-apply` retries generation if the file is missing.
